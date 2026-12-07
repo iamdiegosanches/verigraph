@@ -1,0 +1,30 @@
+name: quality-and-rag-eval
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: python -m pip install --upgrade pip && pip install -e ".[dev]"
+      - run: ruff check .
+      - run: pytest --cov=verigraph --cov-report=term-missing
+      - run: verigraph ingest
+      - run: verigraph eval
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rag-evaluation
+          path: data/eval/latest.json
+          if-no-files-found: warn
