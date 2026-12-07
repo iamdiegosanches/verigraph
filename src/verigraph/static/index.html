@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Pesquisa documental com grafo de conhecimento e verificação de fidelidade.">
+  <title>VeriGraph — Pesquisa documental verificável</title>
+  <link rel="stylesheet" href="/static/style.css?v=3">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/" aria-label="VeriGraph início">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M7 7l10 3M7 7l5 11M17 10l-5 8" stroke="currentColor" stroke-width="1.5"/>
+            <circle cx="7" cy="7" r="2.5" fill="currentColor"/>
+            <circle cx="17" cy="10" r="2.5" fill="currentColor"/>
+            <circle cx="12" cy="18" r="2.5" fill="currentColor"/>
+          </svg>
+        </span>
+        <span><strong>VeriGraph</strong><small>Pesquisa documental verificável</small></span>
+      </a>
+      <div class="header-actions">
+        <a class="header-link" href="/docs" target="_blank" rel="noreferrer">Documentação da API <span>↗</span></a>
+        <div class="system-status"><span class="pulse"></span><span id="system-label">Inicializando</span></div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <p class="eyebrow">CONTRATOS, POLÍTICAS E MANUAIS</p>
+        <h1>Nenhuma afirmação<br>sem uma fonte.</h1>
+        <p class="hero-copy">Consulte uma base documental, acompanhe as relações encontradas e verifique as evidências usadas em cada resposta.</p>
+      </div>
+      <div class="architecture" aria-label="Etapas do pipeline">
+        <p>Como a resposta é construída</p>
+        <ol>
+          <li><b>01</b><span>Recuperar<small>Busca vetorial + BM25</small></span></li>
+          <li><b>02</b><span>Relacionar<small>Grafo de conhecimento</small></span></li>
+          <li><b>03</b><span>Verificar<small>Citação por afirmação</small></span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="metrics" aria-label="Estado da base">
+      <article><small>Documentos indexados</small><span id="metric-docs">—</span></article>
+      <article><small>Trechos semânticos</small><span id="metric-chunks">—</span></article>
+      <article><small>Entidades no grafo</small><span id="metric-nodes">—</span></article>
+      <article><small>Fidelidade na avaliação</small><span id="metric-eval">—</span></article>
+    </section>
+
+    <div class="workspace">
+      <section class="query-column">
+        <div class="query-card">
+          <label for="question">Faça uma pergunta sobre os documentos</label>
+          <p class="field-help">A resposta só é apresentada depois da verificação contra as fontes recuperadas.</p>
+          <textarea id="question" rows="4" maxlength="2000">Quais contratos do fornecedor Atlas Facilities foram assinados depois que a Política de Segurança PS-02 mudou?</textarea>
+          <div class="query-actions">
+            <span><kbd>Enter</kbd> para consultar · <kbd>Shift + Enter</kbd> para quebrar linha</span>
+            <button id="ask" type="button">Consultar e verificar <span aria-hidden="true">→</span></button>
+          </div>
+        </div>
+        <div class="examples" aria-label="Perguntas de exemplo">
+          <span class="examples-label">Exemplos</span>
+          <button data-question="Quais fornecedores temos?">Fornecedores cadastrados</button>
+          <button data-question="Quantos contratos estão cadastrados?">Contagem no grafo</button>
+          <button data-question="Qual é o prazo de atendimento de chamados críticos no contrato CT-2024-001?">SLA contratual</button>
+          <button data-question="O que a Política de Segurança PS-02 exige para acesso remoto de fornecedores?">Controle da política</button>
+          <button data-question="Quem deve abrir a ponte de crise e em quanto tempo?">Manual operacional</button>
+          <button data-question="Qual é o limite de reajuste anual do contrato com a Padaria Estrela do Bairro?">Teste de abstenção</button>
+        </div>
+
+        <div id="loading" class="loading hidden" role="status">
+          <span class="loader"></span><div><b>Processando a consulta</b><small id="loading-step">Recuperando e relacionando fontes…</small></div>
+        </div>
+
+        <section id="result" class="hidden" aria-live="polite">
+          <div class="result-heading">
+            <div><p class="eyebrow">RESULTADO DA CONSULTA</p><h2 id="answer-title">Resposta</h2></div>
+            <span id="answer-badge" class="badge"></span>
+          </div>
+          <div id="answer" class="answer"></div>
+          <div id="verification"></div>
+          <div id="relevance"></div>
+          <div id="graph-facts"></div>
+          <div id="citations"></div>
+        </section>
+      </section>
+
+      <aside class="trace-panel">
+        <div class="panel-heading"><div><p class="eyebrow">RASTREABILIDADE</p><h2>Execução da consulta</h2></div><span id="trace-time"></span></div>
+        <p class="trace-intro">Entradas, decisões, scores e duração de cada etapa do processamento.</p>
+        <div id="trace-empty" class="trace-empty"><span>{ }</span><p>Nenhuma consulta executada.<br>O registro das etapas aparecerá aqui.</p></div>
+        <div id="trace"></div>
+        <div class="panel-footer">
+          <button id="ingest" class="text-button" type="button">Reindexar documentos</button>
+          <a href="/docs" target="_blank" rel="noreferrer">Abrir API ↗</a>
+        </div>
+      </aside>
+    </div>
+  </main>
+  <footer><span>VeriGraph — projeto de engenharia de IA aplicada</span><span>Processamento local · LangGraph · OpenTelemetry</span></footer>
+  <div id="toast" class="toast hidden" role="alert"></div>
+  <script src="/static/app.js?v=3"></script>
+</body>
+</html>
